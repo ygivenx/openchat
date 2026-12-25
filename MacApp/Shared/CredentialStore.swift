@@ -1,6 +1,14 @@
 import Foundation
 import Security
 
+/// Keeps API keys in the Keychain.
+struct KeychainStorage: KeyStorage {
+    func load(_ id: UUID) -> String { CredentialStore.loadAPIKey(for: id) }
+    func save(_ key: String, for id: UUID) { CredentialStore.saveAPIKey(key, for: id) }
+    func delete(_ id: UUID) { CredentialStore.deleteAPIKey(for: id) }
+    func loadLegacyKey() -> String { CredentialStore.migrateFromUserDefaults() }
+}
+
 enum CredentialStore {
     private static let service = "com.h200.openchat"
     private static let account = "api-key"

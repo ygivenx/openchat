@@ -19,3 +19,6 @@ build/
 *.mobileprovision
 MacApp/.build/
 MacApp/build/
+
+# Xcode user data
+xcuserdata/

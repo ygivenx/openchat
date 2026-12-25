@@ -1,46 +1,47 @@
 # OpenChat
 
-Native macOS client for any OpenAI-compatible API — with simple local tools.
+Native Mac, iPhone and iPad client for any OpenAI-compatible API — with simple local tools.
 
-![macOS 13+](https://img.shields.io/badge/macOS-13%2B-blue) ![Xcode 15+](https://img.shields.io/badge/Xcode-15%2B-blue) ![License Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green)
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-blue) ![iOS 16+](https://img.shields.io/badge/iOS-16%2B-blue) ![Xcode 16+](https://img.shields.io/badge/Xcode-16%2B-blue) ![License Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green)
 
 ## Features
 
-- **Chat** — streaming, cancellable, concurrent per-chat, with reasoning display
-- **Vision** — paste/drop images (auto-resized, base64 `image_url`)
-- **Files** — attach any file (≤5 MB) as context
-- **Tools** — `web_search`/`web_fetch` (DuckDuckGo, SafeSearch), `remember`/`recall` (persistent memory), `save_file` (Save panel) with safety guards
+- **Chat** — streaming, cancellable, concurrent per chat, with reasoning display; edit a message or try an answer again
+- **Servers** — several connections, each with its own key and models; a chat stays with its server
+- **Organize** — pin, rename, search all messages, export as Markdown
+- **Vision** — paste, drop or pick images (resized, sent as base64 `image_url`)
+- **Files** — attach text files (up to 5 MB, the first 100,000 characters are sent)
+- **Tools** — `web_search`/`web_fetch` (DuckDuckGo, SafeSearch, no local network), `remember`/`recall` (persistent memory you can review in Settings), `save_file` (you pick the place)
 - **Privacy** — chats in Application Support, API keys in Keychain, no telemetry
 
 ## Quick Start
 
 ```bash
-open MacApp/OpenChat.xcodeproj
-# Set Base URL (e.g. http://localhost:8000/v1) and Model in Settings → Test
+open MacApp/OpenChat.xcodeproj     # Mac
+open MacApp/OpenChatiOS.xcodeproj  # iPhone and iPad
+# Run, then set Base URL (e.g. http://localhost:8000/v1) and Model in Settings → Test Connection
 ```
 
-Both HTTP and HTTPS endpoints supported.
+Both HTTP and HTTPS endpoints are supported.
 
-## Build
+## Build and test
 
 ```bash
-xcodebuild build -project MacApp/OpenChat.xcodeproj -scheme OpenChat -configuration Debug
+cd MacApp
+swift test
+xcodebuild build -project OpenChat.xcodeproj -scheme OpenChat -configuration Debug
 open ~/Library/Developer/Xcode/DerivedData/OpenChat-*/Build/Products/Debug/OpenChat.app
 ```
-
-## iOS
-
-Native iPhone/iPad app in `MacApp/OpenChatiOS` + `OpenChatiOS.xcodeproj` — shares `OpenAIClient`/`ChatHistory`/`Tools` with macOS, uses `PHPicker`/`UIDocumentPicker` + `UIKit` media handling. Open `MacApp/OpenChatiOS.xcodeproj` and run on Simulator (iOS 16+).
 
 ## Release (signed + notarized)
 
 ```bash
-export DEVELOPER_ID_APPLICATION="Apple Development: Name (TEAMID)"
+export DEVELOPER_ID_APPLICATION="Developer ID Application: Name (TEAMID)"
 export APPLE_TEAM_ID="TEAMID"
 export NOTARY_PROFILE="notary-profile" # from `xcrun notarytool store-credentials`
 ./scripts/release-macos.sh
 # DMG
-hdiutil create -volname "OpenChat" -srcfolder MacApp/build/release/OpenChat.app -ov -format UDZO MacApp/build/release/OpenChat.dmg
+hdiutil create -volname "OpenChat" -srcfolder MacApp/build/release/OpenChat.xcarchive/Products/Applications/OpenChat.app -ov -format UDZO MacApp/build/release/OpenChat.dmg
 ```
 
 See `scripts/archive-appstore.sh` for App Store Connect archive.
@@ -48,8 +49,10 @@ See `scripts/archive-appstore.sh` for App Store Connect archive.
 ## Project
 
 ```
-MacApp/OpenChat/         # SwiftUI app
-MacApp/OpenChat.xcodeproj
+MacApp/Shared/           # Code of both apps: client, tools, storage, views
+MacApp/OpenChat/         # Mac app
+MacApp/OpenChatiOS/      # iPhone and iPad app
+MacApp/OpenChatTests/    # Tests of the shared code
 branding/                # logo/icon sources
 scripts/                 # release helpers
 ```
