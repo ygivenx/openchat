@@ -1,32 +1,15 @@
 // swift-tools-version: 5.9
 import PackageDescription
 
+// Runs the tests of the code that both apps share: `swift test` in this folder.
 let package = Package(
     name: "OpenChatCore",
-    platforms: [.macOS(.v13)],
-    products: [
-        .library(name: "OpenChatCore", targets: ["OpenChatCore"])
-    ],
+    platforms: [.macOS(.v13), .iOS(.v16)],
     targets: [
         .target(
             name: "OpenChatCore",
-            path: "OpenChat",
-            exclude: [
-                "App.swift",
-                "ContentView.swift",
-                "Info.plist",
-                "MarkdownView.swift",
-                "OpenChat.entitlements",
-                "Resources",
-                "SettingsView.swift"
-            ],
-            sources: [
-                "ChatHistory.swift",
-                "ChatRequestController.swift",
-                "CredentialStore.swift",
-                "MediaProcessor.swift",
-                "OpenAIClient.swift"
-            ]
+            path: "Shared",
+            exclude: ["PrivacyInfo.xcprivacy"]
         ),
         .testTarget(
             name: "OpenChatCoreTests",
