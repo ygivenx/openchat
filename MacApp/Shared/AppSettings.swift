@@ -24,6 +24,8 @@ final class AppSettings: ObservableObject {
         case failed(String)
     }
 
+    static let defaultModel = "gpt-4o"
+
     @Published var connections: [SavedConnection] {
         didSet { saveConnections() }
     }
@@ -62,7 +64,7 @@ final class AppSettings: ObservableObject {
             ? [SavedConnection(
                 name: "Default",
                 baseURL: defaults.string(forKey: "baseURL") ?? "https://api.openai.com/v1",
-                model: defaults.string(forKey: "model") ?? "gpt-4o"
+                model: defaults.string(forKey: "model") ?? Self.defaultModel
             )]
             : saved
         connections = list
@@ -201,8 +203,11 @@ final class AppSettings: ObservableObject {
 
     func receive(_ result: ModelList, for id: UUID) {
         modelLists[id] = result
+        // Some servers leave models out of their list, so a model the user typed stays.
+        // Only the model of the first run is replaced.
         if case .loaded(let models) = result, let first = models.first,
-           let model = connection(id)?.model, !models.contains(model) {
+           let model = connection(id)?.model, !models.contains(model),
+           model.isEmpty || model == Self.defaultModel {
             update(id) { $0.model = first }
         }
     }

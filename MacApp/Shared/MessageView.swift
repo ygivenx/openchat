@@ -12,6 +12,7 @@ struct MessageView: View, Equatable {
     let isWriting: Bool
     /// Whether an answer is being written anywhere in this chat.
     let isBusy: Bool
+    let isLast: Bool
     let actions: Actions
 
     @State private var showsReasoning = false
@@ -21,6 +22,7 @@ struct MessageView: View, Equatable {
     nonisolated static func == (a: MessageView, b: MessageView) -> Bool {
         a.message == b.message && a.imageData == b.imageData
             && a.isWriting == b.isWriting && a.isBusy == b.isBusy
+            && a.isLast == b.isLast
     }
 
     var body: some View {
@@ -80,10 +82,12 @@ struct MessageView: View, Equatable {
             if !isWriting {
                 HStack(spacing: 14) {
                     if !message.text.isEmpty { CopyButton(title: "Copy", text: message.text) }
-                    Button(action: actions.regenerate) {
-                        Label("Try again", systemImage: "arrow.clockwise")
+                    // Trying an older answer again would delete the messages after it.
+                    if isLast {
+                        Button(action: actions.regenerate) {
+                            Label("Try again", systemImage: "arrow.clockwise")
+                        }
                     }
-                    .disabled(isBusy)
                 }
                 .modifier(ActionRow())
             }

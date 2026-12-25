@@ -41,6 +41,9 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(settings.connection(second)?.model, "a")
         XCTAssertEqual(settings.connection(first)?.model, "gpt-4o")
         XCTAssertEqual(settings.models(for: first), [])
+        settings.update(second) { $0.model = "typed" }
+        settings.receive(.loaded(["a", "b"]), for: second)
+        XCTAssertEqual(settings.connection(second)?.model, "typed")
 
         settings.update(second) { $0.baseURL = "http://other/v1" }
         XCTAssertEqual(settings.models(for: second), [])

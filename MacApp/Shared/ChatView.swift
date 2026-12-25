@@ -127,6 +127,7 @@ private struct MessageList: View {
                     imageData: history.imageData(for: message),
                     isWriting: isActive && message.id == session.messages.last?.id,
                     isBusy: isActive,
+                    isLast: message.id == session.messages.last?.id,
                     actions: .init(
                         edit: { model.editing = message },
                         regenerate: { model.regenerate(message.id) }
