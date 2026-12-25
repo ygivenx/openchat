@@ -45,7 +45,7 @@ struct RequestOptions {
 final class ChatEngine {
     static let maximumToolRounds = 5
     /// How much of an attached file is sent along.
-    static let maximumFileCharacters = 100_000
+    nonisolated static let maximumFileCharacters = 100_000
 
     let store: ChatStore
     let requests: ChatRequestController
