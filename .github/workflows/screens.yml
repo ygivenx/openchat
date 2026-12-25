@@ -1,0 +1,37 @@
+name: Screens
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shots
+        working-directory: MacApp
+        run: |
+          set -x
+          mkdir -p out && echo 'W3siaWQiOiAiNTg2MzFFMzItRkMyNC00NjM5LTk0NjUtM0ZGMTI5RDZDMjEwIiwgInRpdGxlIjogIkNvbXBhcmUgU3dpZnQgY29uY3VycmVuY3kgb3B0aW9ucyIsICJjcmVhdGVkQXQiOiA3ODgwMDAwMDAsICJ1cGRhdGVkQXQiOiA3ODgwMDAwMDAsICJtb2RlbCI6ICJncHQtNG8iLCAiaXNQaW5uZWQiOiB0cnVlLCAibWVzc2FnZXMiOiBbeyJpZCI6ICJGRDA5QkRFNi03OTIzLTQ5MTgtODlBMi02MkIyOTY3NTZFQUMiLCAicm9sZSI6ICJ1c2VyIiwgInRleHQiOiAiSG93IGRvIGFjdG9ycyBjb21wYXJlIHdpdGggbG9ja3MgaW4gU3dpZnQ/IiwgInJlYXNvbmluZyI6ICIiLCAidGltZXN0YW1wIjogNzg4MDAwMDAwLCAiZmlsZXMiOiBbeyJuYW1lIjogIkNhY2hlLnN3aWZ0IiwgImNvbnRlbnQiOiAieCJ9XX0sIHsiaWQiOiAiNEJCRjIyNDctRTMzQy00MDRFLTlCNkEtQkM2MjE2N0Y1M0FDIiwgInJvbGUiOiAiYXNzaXN0YW50IiwgInRleHQiOiAiIyMgU2hvcnQgYW5zd2VyXG5Vc2UgYW4gKiphY3RvcioqIGJ5IGRlZmF1bHQuIEEgbG9jayBpcyBmaW5lIGZvciAqdGlueSogY3JpdGljYWwgc2VjdGlvbnMsIHNlZSBbdGhlIGRvY3NdKGh0dHBzOi8vc3dpZnQub3JnKS5cblxufCBPcHRpb24gfCBTYWZlIGJ5IGNvbXBpbGVyIHwgQ29zdCB8XG58LS0tfDotOnwtLS18XG58IGBhY3RvcmAgfCBZZXMgfCBNYXkgc3VzcGVuZCB8XG58IGBOU0xvY2tgIHwgTm8gfCBCbG9ja3MgYSB0aHJlYWQgfFxuXG4xLiBTdGFydCB3aXRoIGFuIGFjdG9yXG4yLiBNZWFzdXJlIGl0XG4gICAtIE9ubHkgdGhlbiB1c2UgYSBsb2NrXG4tIFt4XSBDaGVja2VkIGF0IGNvbXBpbGUgdGltZVxuXG4+IEFjdG9ycyBhcmUgcmVlbnRyYW50LCBzbyBzdGF0ZSBjYW4gY2hhbmdlIGF0IGVhY2ggYGF3YWl0YC5cblxuYGBgc3dpZnRcbmFjdG9yIENhY2hlIHtcbiAgICBwcml2YXRlIHZhciBpdGVtczogW1N0cmluZzogRGF0YV0gPSBbOl1cbiAgICBmdW5jIHN0b3JlKF8gZGF0YTogRGF0YSwgZm9yIGtleTogU3RyaW5nKSB7IGl0ZW1zW2tleV0gPSBkYXRhIH1cbn1cbmBgYCIsICJyZWFzb25pbmciOiAiVGhlIHVzZXIgd2FudHMgYSBjb21wYXJpc29uLiIsICJ0aW1lc3RhbXAiOiA3ODgwMDAwMDAsICJzdGVwcyI6IFt7ImlkIjogIjEiLCAibmFtZSI6ICJ3ZWJfc2VhcmNoIiwgImRldGFpbCI6ICJzd2lmdCBhY3RvciB2cyBsb2NrIiwgInJlc3VsdCI6ICItIFN3aWZ0Lm9yZzogLi4uIn1dfSwgeyJpZCI6ICIyNjVFOURGRi1BRERDLTQ1QjAtQThFMy01NzcyMkI5OTUzRTEiLCAicm9sZSI6ICJ1c2VyIiwgInRleHQiOiAiQW5kIGZvciBhIGNvdW50ZXI/IiwgInJlYXNvbmluZyI6ICIiLCAidGltZXN0YW1wIjogNzg4MDAwMDAwfSwgeyJpZCI6ICIzRTQyMzU5My03M0IyLTRCQTYtODA2Qi1GODA3Q0I5QjA5NjMiLCAicm9sZSI6ICJhc3Npc3RhbnQiLCAidGV4dCI6ICIiLCAicmVhc29uaW5nIjogIiIsICJ0aW1lc3RhbXAiOiA3ODgwMDAwMDAsICJlcnJvciI6ICJIVFRQIDQwMTogSW5jb3JyZWN0IEFQSSBrZXkgcHJvdmlkZWQuIn1dfSwgeyJpZCI6ICJDOTFBRkU2MS1ERjUzLTQ0RDgtQTVDMy0xOTMwNTZCREMwQTkiLCAidGl0bGUiOiAiUGxhbiBhIHdlZWsgaW4gTGlzYm9uIiwgImNyZWF0ZWRBdCI6IDc4ODAwMDAwMCwgInVwZGF0ZWRBdCI6IDc4ODAwMDAwMCwgIm1vZGVsIjogIiIsICJtZXNzYWdlcyI6IFt7ImlkIjogIjgzNTQ3NjI2LTk3QTEtNEE4NS05MjgyLTI2QjlEN0U4QjJCMyIsICJyb2xlIjogInVzZXIiLCAidGV4dCI6ICJQbGFuIGEgd2VlayBpbiBMaXNib24iLCAicmVhc29uaW5nIjogIiIsICJ0aW1lc3RhbXAiOiA3ODgwMDAwMDB9XX0sIHsiaWQiOiAiQzUyQjQwQ0QtRDM4Qi00RTMwLTk0ODMtNUNDQjg5MTIwQUI4IiwgInRpdGxlIjogIlJlZ2V4IGZvciBJU08gZGF0ZXMiLCAiY3JlYXRlZEF0IjogNzg4MDAwMDAwLCAidXBkYXRlZEF0IjogNzg4MDAwMDAwLCAibW9kZWwiOiAiIiwgIm1lc3NhZ2VzIjogW3siaWQiOiAiNDhDNDVBMjEtQzYwNy00Nzg0LTk3QkMtQ0I1NTkyNzRCRkRBIiwgInJvbGUiOiAidXNlciIsICJ0ZXh0IjogIlJlZ2V4IGZvciBJU08gZGF0ZXMiLCAicmVhc29uaW5nIjogIiIsICJ0aW1lc3RhbXAiOiA3ODgwMDAwMDB9XX0sIHsiaWQiOiAiRUEzRTRCMzEtRDlGRC00MzNCLUExQzgtMzU0NUU3MDEyMkY4IiwgInRpdGxlIjogIkRyYWZ0IGEgY292ZXIgbGV0dGVyIiwgImNyZWF0ZWRBdCI6IDc4ODAwMDAwMCwgInVwZGF0ZWRBdCI6IDc4ODAwMDAwMCwgIm1vZGVsIjogIiIsICJtZXNzYWdlcyI6IFt7ImlkIjogIjBFQTA3QjQ3LTEzMkYtNDExOC1CQjg4LTM2RDI4NzVBN0IyOCIsICJyb2xlIjogInVzZXIiLCAidGV4dCI6ICJEcmFmdCBhIGNvdmVyIGxldHRlciIsICJyZWFzb25pbmciOiAiIiwgInRpbWVzdGFtcCI6IDc4ODAwMDAwMH1dfV0=' | base64 -d > h.json
+          xcodebuild build -quiet -project OpenChat.xcodeproj -scheme OpenChat -derivedDataPath d1 CODE_SIGNING_ALLOWED=NO &
+          xcodebuild build -quiet -project OpenChatiOS.xcodeproj -scheme OpenChatiOS -derivedDataPath d2 -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+          wait
+          D="$HOME/Library/Application Support/OpenChat"; mkdir -p "$D"; cp h.json "$D/history.json"
+          open d1/Build/Products/Debug/OpenChat.app; sleep 12
+          osascript -e 'tell application "System Events" to tell process "OpenChat" to set size of window 1 to {1100, 760}' || true
+          sleep 2; screencapture -x out/mac.png
+          osascript -e 'tell application "System Events" to set dark mode of appearance preferences to true' || true
+          osascript -e 'tell application "OpenChat" to activate' -e 'tell application "System Events" to keystroke "," using command down' || true
+          sleep 4; screencapture -x out/mac-settings.png
+          for K in iPhone iPad; do
+            ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for v in d.values() for x in v if x['name'].startswith('$K')][-1])")
+            xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b >/dev/null
+            xcrun simctl install $ID d2/Build/Products/Debug-iphonesimulator/OpenChatiOS.app
+            C=$(xcrun simctl get_app_container $ID com.h200.openchat.ios data)
+            mkdir -p "$C/Library/Application Support/OpenChat"; cp h.json "$C/Library/Application Support/OpenChat/history.json"
+            [ $K = iPad ] && xcrun simctl ui $ID appearance dark
+            xcrun simctl launch $ID com.h200.openchat.ios; sleep 15
+            xcrun simctl io $ID screenshot out/$K.png
+          done
+          cd out; for f in *.png; do sips -Z 1400 -s format jpeg -s formatOptions 60 $f --out ${f%.png}.jpg >/dev/null; done; ls -la
+          set +x; for f in *.jpg; do echo "BEGIN $f"; base64 -b 4000 -i $f; echo "END $f"; done
